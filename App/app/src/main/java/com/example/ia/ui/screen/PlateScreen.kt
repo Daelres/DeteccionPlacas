@@ -95,6 +95,7 @@ fun PlateScreen(viewModel: PlateViewModel) {
 
         Button(
             onClick = {
+                viewModel.setImageUri(null)
                 if (hasCameraPermission(context)) {
                     val uri = createImageUri(context)
                     pendingCameraUri = uri
@@ -112,6 +113,7 @@ fun PlateScreen(viewModel: PlateViewModel) {
 
         Button(
             onClick = {
+                viewModel.setImageUri(null)
                 if (hasReadPermission(context)) {
                     galleryLauncher.launch("image/*")
                 } else {
@@ -144,6 +146,19 @@ fun PlateScreen(viewModel: PlateViewModel) {
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("Procesar")
+        }
+
+        if (uiState.imageUri != null || uiState.response != null || uiState.errorMessage != null) {
+            Button(
+                onClick = { viewModel.setImageUri(null) },
+                modifier = Modifier.fillMaxWidth(),
+                colors = androidx.compose.material3.ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                )
+            ) {
+                Text("Limpiar Todo")
+            }
         }
 
         if (uiState.isLoading) {
